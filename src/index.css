@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Exactly 4 colors: background, text, muted/border, accent (used sparingly) */
+:root {
+  --color-bg: #F7F6F3;
+  --color-text: #1a1a1a;
+  --color-muted: #6b6b6b;
+  --color-accent: hsl(168, 60%, 40%);
+  /* Spacing scale: 8 / 16 / 24 / 40 / 64 px — use for margin, padding, gap, height */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-40: 40px;
+  --space-64: 64px;
+  --radius: 8px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Headings: serif with generous spacing */
+h1, h2, h3, .heading-serif {
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.04em;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  border: none;
+  border-radius: var(--radius);
+}
+
+input, textarea {
+  font: inherit;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-muted);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Builder: stack columns on narrow viewports */
+@media (max-width: 900px) {
+  .builder-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Print: only resume, white background, no UI */
+@media print {
+  body,
+  #root,
+  .preview-content {
+    background: #fff !important;
+    color: #1a1a1a !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .resume-print-area {
+    background: #fff !important;
+    color: #1a1a1a !important;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 24px !important;
+  }
+
+  .resume-print-area * {
+    color: #1a1a1a !important;
+    background: transparent !important;
+  }
+
+  .resume-print-area h2 {
+    border-bottom-color: #1a1a1a !important;
+  }
+
+  .resume-print-area p {
+    color: #1a1a1a !important;
+  }
+
+  /* Avoid splitting bullets across pages */
+  .resume-print-area section {
+    page-break-inside: avoid;
+  }
+
+  .resume-print-area section > div {
+    page-break-inside: avoid;
+  }
+}
